@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Usuario: CAP Mercancías</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            border: 2px solid #2c3e50;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            background: #f8f9fa;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        .step {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        .tip {
+            background: #e8f6ff;
+            border: 1px solid #b3d8ff;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+        .warning {
+            background: #fdf2f2;
+            border: 1px solid #ecc5c5;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 0.5rem 0;
+        }
+        .bg-blue { background: #3498db; }
+        .bg-green { background: #27ae60; }
+        .bg-orange { background: #e67e22; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📚 Manual de Usuario: CAP Mercancías</h1>
+        <p><strong>Para conductores profesionales de transporte de mercancías</strong></p>
+        <p>Herramienta de estudio para el examen oficial de la Certificación de Profesionalidad de Conductores (CAP) de mercancías.</p>
+    </div>
+
+    <section class="step">
+        <h2>1. ¿Qué es esta aplicación?</h2>
+        <p>Es una aplicación web gratuita para estudiar y practicar para el examen CAP Mercancías. Contiene:</p>
+        <ul>
+            <li>7.777 preguntas oficiales del Ministerio de Transportes</li>
+            <li>32 capítulos de teoría completa</li>
+            <li>Modos de práctica y examen real</li>
+            <li>Estadísticas de tus aciertos/fallos</li>
+        </ul>
+        <p>Funciona completamente <strong>sin internet</strong> una vez cargada. No recopila datos personales.</p>
+    </section>
+
+    <section class="step">
+        <h2>2. Cómo usar la aplicación</h2>
+
+        <h3>2.1 Modos disponibles</h3>
+        <ul>
+            <li><strong>Practica:</strong> Elige capítulos, responde preguntas con retroalimentación inmediata. Puedes ver la explicación después de cada pregunta y avanzar cuando quieras.</li>
+            <li><strong>Examen:</strong> Simula el examen oficial. 100 preguntas, 90 minutos, calificación automática. Para aprobar necesitas ≥50% de aciertos.</li>
+            <li><strong>Teoría:</strong> Accede a los 32 capítulos con contenido teórico detallado sobre transporte de mercancías.</li>
+            <li><strong>Temario:</strong> Navega por los capítulos organizados por secciones (Sección 1-6).</li>
+        </ul>
+
+        <h3>2.2 Modo Práctica</h3>
+        <ol>
+            <li>Selecciona los capítulos que quieres estudiar en la sección "Temario"</li>
+            <li>Elige el número de preguntas (por defecto 10, máximo 100)</li>
+            <li>Elige modo: "Aleatorio" o "Ordenado"</li>
+            <li>Responde cada pregunta eligiendo A, B, C o D</li>
+            <li>Después de responder, se muestra:</li>
+            <ul>
+                <li>Si fue correcta o incorrecta</li>
+                <li>La respuesta correcta</li>
+                <li>La explicación detallada</li>
+                <li>La normativa relacionada (cuando aplica)</li>
+            </ul>
+            <li>Haz click en "Siguiente" para avanzar a la siguiente pregunta (el sistema no avanza solo, tú decides cuándo)</li>
+        </ol>
+
+        <h3>2.3 Modo Examen</h3>
+        <ol>
+            <li>Selecciona los capítulos o deja "Todos" para usar todo el banco</li>
+            <li>El sistema asigna 100 preguntas aleatorias</li>
+            <li>Tienes 90 minutos para completar el examen</li>
+            <li>Un cronómetro cuenta el tiempo restante en la parte superior</li>
+            <li>Al terminar, se muestra tu puntuación:</li>
+            <ul>
+                <li>Número de respuestas correctas e incorrectas</li>
+                <li>Puntuación total ( +1 por acierto, -0,5 por error)</li>
+                <li>Porcentaje de aciertos</li>
+                <li>Estado: Aprobado (≥50%) o No aprobado</li>
+            </ul>
+            <li>Puedes revisar todas tus respuestas al final</li>
+        </ol>
+
+        <h3>2.4 Modo Teoría</h3>
+        <ol>
+            <li>Ve a la sección "Teoría"</li>
+            <li>Selecciona un capítulo de la lista (1-32)</li>
+            <li>Se muestra el contenido teórico completo con:</li>
+            <ul>
+                <li>Definiciones y conceptos clave</li>
+                <li>Diagramas y listados de equipos</li>
+                <li>Normativas aplicables</li>
+                <li>Buenas prácticas de seguridad</li>
+            </ul>
+            <li>Puedes cerrar el módulo y regresar al menú</li>
+        </ol>
+    </section>
+
+    <section class="step">
+        <h2>3. Despliegue en Vercel (para que funcione en internet)</h2>
+        <p>Si quieres que otros usen la aplicación o la tengas en la nube:</p>
+
+        <ol>
+            <li>Abre <a href="https://vercel.com" target="_blank">vercel.com</a> e inicia sesión (usa tu cuenta de GitHub)</li>
+            <li>Click en "Add New Project"</li>
+            <li>Selecciona "Importar Repository" y busca tu proyecto "gustavo"</li>
+            <li>En la configuración:</li>
+            <ul>
+                <li><strong>Framework:</strong> Deja en "Other"</li>
+                <li><strong>Build Command:</strong> Deja vacío (o escribe "echo 'Static site'" )</li>
+                <li><strong>Output Directory:</strong> Pon "." (un solo punto)</li>
+            </ul>
+            <li>Click en "Deploy"</li>
+            <li>Espera 1-2 minutos y listo</li>
+            <li>Tu aplicación estará en una URL tipo: <code>gustavo-xxxx.vercel.app</code></li>
+        </ol>
+
+        <div class="tip">
+            <strong>💡 Tip:</strong> La primera vez que entres, la app tardará unos segundos en cargar las 7.777 preguntas. Subsequentes cargas serán más rápidas.
+        </div>
+    </section>
+
+    <section class="step">
+        <h2>4. Uso local (sin internet)</h2>
+        <p>Si quieres usar la aplicación solo en tu computadora:</p>
+
+        <ol>
+            <li>Abre una terminal (símbolo del sistema o terminal de PowerShell)</li>
+            <li>Navega a la carpeta donde tienes los archivos:</li>
+            <pre><code>cd C:\Users\TuUsuario\Downloads\gustavo</code></pre>
+            <li>Instala las dependencias:</li>
+            <pre><code>npm install</code></pre>
+            <li>Para ejecutar localmente:</li>
+            <pre><code>npm run dev</code></pre>
+            <li>Se abrirá automáticamente en: <code>http://localhost:3000</code></li>
+            <li>Desconecta internet y siga usándola (todos los datos ya están cargados)</li>
+        </ol>
+
+        <div class="warning">
+            <strong>⚠️ Advertencia:</strong> Si ves un error de "puertos ocupados", cambia el puerto en el package.json o usa: <code>npx serve . -p 8080</code>
+        </div>
+    </section>
+
+    <section class="step">
+        <h2>5. Preguntas Frecuentes (FAQ)</h2>
+
+        <h3>P: ¿La aplicación funciona sin internet?</h3>
+        <p>R: Sí. Todas las preguntas y teoría se cargan al principio. Después puedes desconectar y usarla normalmente.</p>
+
+        <h3>P: ¿Puedo usar la aplicación en el celular?</h3>
+        <p>R: Sí. La app es responsive y se adapta a cualquier tamaño de pantalla (móvil, tablet o computadora).</p>
+
+        <h3>P: ¿Las preguntas son las del examen oficial?</h3>
+        <p>R: Sí. Todas las preguntas provienen del banco oficial del Ministerio de Transportes y Movilidad Sostenible. El banco contiene 7.727 preguntas comunes + 4.003 específicas mercancías + 50 del Observatorio de Costes (julio 2026) = 7.777 totales.</p>
+
+        <h3>P: ¿Por qué a veces la pregunta se "congela" y no avanzo?</h3>
+        <p>R: Eso solucionado en la última actualización. Asegúrate de tener la última versión. Si persiste, recarga la página (F5 o Ctrl+R).</p>
+    </section>
+
+    <footer class="container" style="border-top: 2px solid #2c3e50; margin-top: 2rem; padding-top: 2rem; text-align: center;">
+        <p>© 2026 CAP Mercancías - Herramienta de estudio no oficial</p>
+        <p><small>Esta aplicación no está afiliada al Ministerio de Transportes. Siempre consulta fuentes oficiales.</small></p>
+    </footer>
+
+</body>
+</html>
