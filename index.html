@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAP Mercancías - Preparación Examen Oficial</title>
+    <meta name="description" content="Webapp para preparar el examen CAP (Certificado de Aptitud Profesional) de mercancías de España. Preguntas aleatorias por capítulos, modo estudio y simulacro de examen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon">🚛</span>
+                <span class="logo-text">CAP Mercancías</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active" onclick="app.showSection('home')">Inicio</a>
+                <a href="#" class="nav-link" onclick="app.showSection('temario')">Temario</a>
+                <a href="#" class="nav-link" onclick="app.showSection('practica')">Práctica por Capítulos</a>
+                <a href="#" class="nav-link" onclick="app.showSection('examen')">Simulacro Examen</a>
+                <a href="#" class="nav-link" onclick="app.showSection('info')">Información</a>
+            </nav>
+        </div>
+    </header>
+    <main class="main">
+        <div class="container">
+            <section id="home" class="section active">
+                <div class="hero">
+                    <h1>Prepara tu examen CAP de Mercancías</h1>
+                    <p class="hero-subtitle">Certificado de Aptitud Profesional para conductores de transporte de mercancías - España</p>
+                    <div class="hero-stats">
+                        <div class="stat-card"><div class="stat-number">6</div><div class="stat-label">Secciones del temario</div></div>
+                        <div class="stat-card"><div class="stat-number">20</div><div class="stat-label">Preguntas del examen</div></div>
+                        <div class="stat-card"><div class="stat-number">25 min</div><div class="stat-label">Tiempo del examen</div></div>
+                        <div class="stat-card"><div class="stat-number">50 pts</div><div class="stat-label">Puntuación para aprobar</div></div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" onclick="app.showSection('practica')">Empezar a practicar</button>
+                        <button class="btn btn-secondary btn-large" onclick="app.showSection('examen')">Simulacro de examen</button>
+                    </div>
+                    <div class="info-box info-box-warning">
+                        <strong>⚠️ Importante:</strong> Esta webapp es una herramienta de estudio. Las preguntas incluidas provienen del banco oficial del Ministerio de Transportes (7.727 preguntas) y del Observatorio de Costes del Transporte de Mercancías por Carretera (50 preguntas, julio 2026). Para el examen oficial, consulta siempre el banco de preguntas del Ministerio de Transportes y Movilidad Sostenible.
+                    </div>
+                </div>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3>📚 ¿Qué es el CAP?</h3>
+                        <p>El <strong>Certificado de Aptitud Profesional (CAP)</strong> es obligatorio para conductores profesionales de vehículos de transporte de mercancías de más de 3,5 toneladas de MMA en España.</p>
+                    </div>
+                    <div class="card">
+                        <h3>📋 Estructura del examen</h3>
+                        <ul class="checklist">
+                            <li>20 preguntas tipo test (4 opciones, 1 correcta)</li>
+                            <li>25 minutos de duración</li>
+                            <li>Puntuación: +1 acierto, -0.5 fallo, 0 sin responder</li>
+                            <li>Mínimo 50 puntos para aprobar</li>
+                            <li>Temario común (Sección 1) + específico mercancías (Secciones 2-5) + Observatorio de Costes (Sección 6)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="temario" class="section">
+                <div class="page-header">
+                    <h2>Temario del CAP Mercancías</h2>
+                    <p>Capítulos organizados por objetivo del Real Decreto 1032/2007</p>
+                </div>
+                <div class="chapter-filters">
+                    <button class="filter-btn active" onclick="app.filterChapters('todos')">Todos</button>
+                    <button class="filter-btn" onclick="app.filterChapters('comun')">Parte Común</button>
+                    <button class="filter-btn" onclick="app.filterChapters('especifico')">Específico Mercancías</button>
+                </div>
+                <div id="chapters-container" class="chapters-grid"></div>
+            </section>
+
+            <section id="practica" class="section">
+                <div class="page-header">
+                    <h2>Práctica por Capítulos</h2>
+                    <p>Selecciona los capítulos que quieres estudiar y practica con preguntas aleatorias</p>
+                </div>
+                <div class="practice-controls">
+                    <div class="chapter-selector">
+                        <div class="selector-header">
+                            <h3>Índice de capítulos</h3>
+                            <span class="selected-count" id="selected-count">0 seleccionados</span>
+                        </div>
+                        <div class="chapter-list" id="chapter-list"></div>
+                        <div class="selector-actions">
+                            <button class="btn btn-outline" onclick="app.selectAllChapters()">✓ Seleccionar todos</button>
+                            <button class="btn btn-outline" onclick="app.clearChapters()">✗ Deseleccionar todo</button>
+                        </div>
+                    </div>
+                    <div class="practice-config">
+                        <h3>Configuración de práctica</h3>
+                        <div class="config-item">
+                            <label>Número de preguntas:</label>
+                            <input type="number" id="practice-question-count" value="100" min="1" max="100">
+                        </div>
+                        <div class="config-item">
+                            <label>Modo:</label>
+                            <select id="practice-mode">
+                                <option value="estudio">📖 Estudio (respuesta inmediata)</option>
+                                <option value="examen">📝 Examen (corregir al final)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary btn-large" onclick="app.startPractice()">Generar preguntas aleatorias</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="examen" class="section">
+                <div class="page-header">
+                    <h2>Simulacro de Examen Oficial</h2>
+                    <p>100 preguntas aleatorias de todos los capítulos - 90 minutos</p>
+                </div>
+                <div class="exam-info-card">
+                    <div class="exam-stats">
+                        <div class="stat"><span class="stat-label">Preguntas</span><span class="stat-value">100</span></div>
+                        <div class="stat"><span class="stat-label">Tiempo</span><span class="stat-value">90 min</span></div>
+                        <div class="stat"><span class="stat-label">Para aprobar</span><span class="stat-value">50%</span></div>
+                        <div class="stat"><span class="stat-label">Puntuación</span><span class="stat-value">+1 / -0.5</span></div>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="app.startExam()">Iniciar simulacro</button>
+                </div>
+            </section>
+
+            <section id="info" class="section">
+                <div class="page-header">
+                    <h2>Información sobre el examen CAP</h2>
+                </div>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3>📄 Requisitos</h3>
+                        <ul>
+                            <li>Tener carnet de conducir C, C1, C+E o C1+E (para mercancías)</li>
+                            <li>Edad mínima: 18 años (21 para algunos casos)</li>
+                            <li>Realizar formación inicial (280h) o continua (35h cada 5 años)</li>
+                            <li>Superar el examen teórico oficial</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🎯 Temas específicos Mercancías</h3>
+                        <ul>
+                            <li>Estiba y sujeción de la carga</li>
+                            <li>Normativa transporte mercancías y CMR</li>
+                            <li>Mercado del transporte de mercancías</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🏛️ Fuente oficial</h3>
+                        <p>Ministerio de Transportes y Movilidad Sostenible - Transporte Terrestre</p>
+                        <a href="https://www.transportes.gob.es/transporte-terrestre/examenes-y-formacion/examenes-de-formacion-de-conductores-profesionales-cap" target="_blank" class="btn btn-outline">Ver página oficial</a>
+                    </div>
+                    <div class="card">
+                        <h3>📊 Banco de preguntas</h3>
+                        <p>El banco oficial del Ministerio contiene 7.727 preguntas (3.724 comunes + 4.003 específicas mercancías) + 50 preguntas del Observatorio de Costes (julio 2026). Total: 7.777 preguntas.</p>
+                    </div>
+                </div>
+            </section>
+            <!-- QUESTION MODAL -->
+            <div id="question-modal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modal-title">Pregunta <span id="question-number">1</span> de <span id="question-total">10</span></h3>
+                        <div class="modal-progress">
+                            <div class="progress-bar" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                        </div>
+                    </div>
+                    <div class="modal-body">
+                        <div id="question-timer" class="question-timer" style="display: none;">⏱️ <span id="timer-display">25:00</span></div>
+                        <div class="question-card">
+                            <div class="question-category" id="question-category"></div>
+                            <div class="question-text" id="question-text"></div>
+                        </div>
+                        <div class="options-container" id="options-container"></div>
+                        <div id="question-feedback" class="question-feedback" style="display: none;">
+                            <div class="feedback-content"></div>
+                            <button class="btn btn-primary" onclick="app.nextQuestion()">Siguiente pregunta</button>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-outline" id="modal-prev-btn" onclick="app.prevQuestion()" style="display: none;">Anterior</button>
+                        <button class="btn btn-primary" id="modal-next-btn" onclick="app.nextQuestion()" style="display: none;">Siguiente</button>
+                        <button class="btn btn-secondary" onclick="app.finishSession()">Terminar sesión</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS MODAL -->
+            <div id="results-modal" class="modal" style="display: none;">
+                <div class="modal-content results-modal">
+                    <div class="modal-header"><h2>Resultados</h2></div>
+                    <div class="modal-body">
+                        <div class="results-summary">
+                            <div class="results-score-circle">
+                                <span class="results-score" id="results-score">0</span>
+                                <span class="results-score-label">Puntos</span>
+                            </div>
+                            <div class="results-details">
+                                <div class="detail-row"><span class="detail-label">Correctas:</span><span class="detail-value" id="results-correct">0</span></div>
+                                <div class="detail-row"><span class="detail-label">Incorrectas:</span><span class="detail-value" id="results-incorrect">0</span></div>
+                                <div class="detail-row"><span class="detail-label">Sin responder:</span><span class="detail-value" id="results-unanswered">0</span></div>
+                                <div class="detail-row"><span class="detail-label">Tiempo empleado:</span><span class="detail-value" id="results-time">0:00</span></div>
+                            </div>
+                        </div>
+                        <div class="results-status" id="results-status"></div>
+                        <div id="results-review" class="results-review" style="display: none;">
+                            <h3>Repaso de respuestas</h3>
+                            <div id="review-list"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" onclick="app.restartPractice()">Nueva sesión</button>
+                        <button class="btn btn-outline" onclick="app.closeResults()">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TEORIA MODAL -->
+            <div id="teoria-modal" class="modal" style="display: none;">
+                <div class="modal-content" style="max-width: 800px;">
+                    <div class="modal-header">
+                        <h3 id="teoria-title">Teoría</h3>
+                    </div>
+                    <div class="modal-body" id="teoria-body">
+                        <div id="teoria-content" style="line-height: 1.8;"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-outline" onclick="app.closeTeoria()">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>CAP Mercancías - Herramienta de estudio para el examen oficial de España</p>
+            <p><small>⚠️ Esta aplicación no está afiliada al Ministerio de Transportes. Consulta siempre fuentes oficiales.</small></p>
+        </div>
+    </footer>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
