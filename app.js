@@ -439,34 +439,49 @@ const app = {
         this.showQuestion(isExam);
     },
 
-    showQuestion(isExam = false) {
+showQuestion(isExam = false) {
         const q = this.currentQuestions[this.currentQuestionIndex];
         if (!q) {
             this.finishSession();
             return;
         }
-        document.getElementById('question-number').textContent = this.currentQuestionIndex + 1;
-        document.getElementById('question-total').textContent = this.currentQuestions.length;
-        document.getElementById('modal-title').textContent = `Pregunta ${this.currentQuestionIndex + 1} de ${this.currentQuestions.length}`;
+        const numEl = document.getElementById('question-number');
+        if (numEl) numEl.textContent = this.currentQuestionIndex + 1;
+        const totalEl = document.getElementById('question-total');
+        if (totalEl) totalEl.textContent = this.currentQuestions.length;
+        const titleEl = document.getElementById('modal-title');
+        if (titleEl) titleEl.textContent = `Pregunta ${this.currentQuestionIndex + 1} de ${this.currentQuestions.length}`;
         const progress = ((this.currentQuestionIndex + 1) / this.currentQuestions.length) * 100;
-        document.getElementById('progress-fill').style.width = `${progress}%`;
-        document.getElementById('question-category').textContent = `${q.chapterId} — ${q.chapterName || ''}`;
-        document.getElementById('question-text').textContent = q.texto;
+        const progressEl = document.getElementById('progress-fill');
+        if (progressEl) progressEl.style.width = `${progress}%`;
+        const catEl = document.getElementById('question-category');
+        if (catEl) catEl.textContent = `${q.chapterId} — ${q.chapterName || ''}`;
+        const textEl = document.getElementById('question-text');
+        if (textEl) textEl.textContent = q.texto;
 
         const timerEl = document.getElementById('question-timer');
-        if (isExam || this.sessionMode === 'examen') {
-            timerEl.style.display = 'block';
-            if (!this.timerInterval) this.startTimer();
-        } else {
-            timerEl.style.display = 'none';
+        if (timerEl) {
+            if (isExam || this.sessionMode === 'examen') {
+                timerEl.style.display = 'block';
+                if (!this.timerInterval) this.startTimer();
+            } else {
+                timerEl.style.display = 'none';
+            }
         }
 
+        // Always hide feedback first
+        const feedbackEl = document.getElementById('question-feedback');
+        if (feedbackEl) feedbackEl.style.display = 'none';
         const container = document.getElementById('options-container');
+        if (!container) return;
         container.innerHTML = '';
+
+        const existingAnswer = this.answers[this.currentQuestionIndex];
         q.opciones.forEach((opcion, i) => {
             const btn = document.createElement('button');
             btn.className = 'option-btn';
             btn.dataset.index = i;
+            btn.disabled = !!existingAnswer;
             btn.onclick = () => this.selectOption(i);
             btn.innerHTML = `
                 <div class="option-letter">${String.fromCharCode(65 + i)}</div>
@@ -475,14 +490,20 @@ const app = {
             container.appendChild(btn);
         });
 
-        const existingAnswer = this.answers[this.currentQuestionIndex];
         if (existingAnswer) {
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach((btn, i) => {
+                btn.classList.remove('selected', 'correct', 'incorrect');
+                if (i === q.correcta) btn.classList.add('correct');
+                if (i === existingAnswer.selectedOption && i !== q.correcta) btn.classList.add('incorrect');
+            });
             this.showFeedback(existingAnswer);
         } else {
-            document.getElementById('question-feedback').style.display = 'none';
-            document.getElementById('modal-prev-btn').style.display = this.currentQuestionIndex > 0 ? 'inline-block' : 'none';
-            document.getElementById('modal-next-btn').style.display = 'none';
+            const prevBtn = document.getElementById('modal-prev-btn');
+            if (prevBtn) prevBtn.style.display = this.currentQuestionIndex > 0 ? 'inline-block' : 'none';
         }
+        const nextBtn = document.getElementById('modal-next-btn');
+        if (nextBtn) nextBtn.style.display = 'inline-block';
     },
 
     startTimer() {
@@ -503,6 +524,7 @@ const app = {
 
     selectOption(optionIndex) {
         const q = this.currentQuestions[this.currentQuestionIndex];
+        if (!q) return;
         const isCorrect = optionIndex === q.correcta;
         this.answers[this.currentQuestionIndex] = {
             selectedOption: optionIndex,
@@ -517,15 +539,14 @@ const app = {
             if (i === optionIndex && i !== q.correcta) btn.classList.add('incorrect');
         });
         this.showFeedback(this.answers[this.currentQuestionIndex]);
-        if (this.sessionMode === 'estudio') {
-            document.getElementById('modal-next-btn').style.display = 'inline-block';
-        }
     },
 
     showFeedback(answer) {
         const feedback = document.getElementById('question-feedback');
         const content = document.getElementById('feedback-content');
+        if (!feedback || !content) return;
         const q = answer.question;
+        if (!q) return;
         const correctOptionText = q.opciones[q.correcta];
         const selectedOptionText = q.opciones[answer.selectedOption];
 
@@ -550,8 +571,8 @@ const app = {
             `;
         }
         feedback.style.display = 'block';
-        document.getElementById('modal-prev-btn').style.display = this.currentQuestionIndex > 0 ? 'inline-block' : 'none';
-        document.getElementById('modal-next-btn').style.display = 'inline-block';
+        const prevBtn = document.getElementById('modal-prev-btn');
+        if (prevBtn) prevBtn.style.display = this.currentQuestionIndex > 0 ? 'inline-block' : 'none';
     },
 
     nextQuestion() {
@@ -587,6 +608,10 @@ const app = {
         }
         document.getElementById('question-modal').style.display = 'none';
         this.activeModal = null;
+        // Release memory but keep results accessible
+        this.currentQuestions = [];
+        this.currentQuestionIndex = 0;
+        this.answers = {};
     },
 
     showResults() {
@@ -654,6 +679,7 @@ const app = {
     closeResults() {
         document.getElementById('results-modal').style.display = 'none';
         this.activeModal = null;
+        // Release memory
         this.currentQuestions = [];
         this.currentQuestionIndex = 0;
         this.answers = {};
