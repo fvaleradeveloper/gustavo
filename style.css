@@ -1016,3 +1016,44 @@ body {
         width: 100%;
     }
 }
+
+/* ==================== ADMIN PANEL STYLES ==================== */
+.admin-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    background: #2c3e50;
+    color: white;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-left: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#admin-panel .page-header {
+    background: linear-gradient(135deg, #2c3e50 0%, #1a3c5e 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+}
+
+#admin-panel .page-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+#admin-panel .page-header p {
+    margin: 0.5rem 0 0;
+    opacity: 0.9;
+}
+
+/* Auth gate button improvements */
+#auth-gate button {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#auth-gate button:active {
+    transform: scale(0.98);
+}

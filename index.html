@@ -39,6 +39,7 @@
                 <a href="#" class="nav-link" onclick="app.showSection('examen')">Simulacro Examen</a>
                 <a href="#" class="nav-link" onclick="app.showSection('info')">Información</a>
                 <a href="capmercanciasmanual/index.html" class="nav-link" target="_blank">Manual</a>
+                <a href="#" class="nav-link" id="nav-admin-link" onclick="app.showSection('admin-panel')" style="display:none;background:#2c3e50;color:white;">Panel Admin</a>
             </nav>
         </div>
     </header>
@@ -257,6 +258,49 @@
                     </div>
                 </div>
             </div>
+
+            <!-- ADMIN PANEL (solo administradores con permisos totales) -->
+            <section id="admin-panel" class="section" style="display:none;">
+                <div class="page-header">
+                    <h2>Panel de Administración</h2>
+                    <p>Gestión de usuarios y configuración del sistema</p>
+                </div>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3>👤 Usuario Administrador</h3>
+                        <ul>
+                            <li><strong>Email:</strong> admin@cap-mercancias.com</li>
+                            <li><strong>Contraseña:</strong> CAP.Admin.Full2026!</li>
+                            <li><strong>Rol:</strong> Administrador</li>
+                            <li><strong>Permisos:</strong> Acceso completo (full)</li>
+                            <li><strong>Estado:</strong> Activo (sin prueba, acceso permanente)</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🔐 Accesos con permisos totales</h3>
+                        <ul>
+                            <li>Panel de administración</li>
+                            <li>Gestión de contenido</li>
+                            <li>Configuración del sistema</li>
+                            <li>Acceso a todas las secciones sin restricciones</li>
+                            <li>Exento de prueba y pagos</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>📊 Usuarios del Sistema</h3>
+                        <ul>
+                            <li>Usuario admin: admin@cap-mercancias.com</li>
+                            <li>Usuario prueba: test@test.com / 123456 (5 días)</li>
+                            <li>Registro disponible para nuevos usuarios</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>⚙️ Acciones Rápidas</h3>
+                        <button class="btn btn-outline" onclick="saas.login()">Cambiar usuario</button>
+                        <button class="btn btn-secondary" onclick="app.showSection('home')">Volver al inicio</button>
+                    </div>
+                </div>
+            </section>
 
         </div>
     </main>
