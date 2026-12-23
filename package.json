@@ -1,0 +1,8 @@
+{
+  "name": "cap-mercancias",
+  "version": "1.0.0",
+  "description": "Webapp de estudio para el CAP Mercancías",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}
