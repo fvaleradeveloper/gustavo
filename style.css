@@ -1048,12 +1048,3 @@ body {
     margin: 0.5rem 0 0;
     opacity: 0.9;
 }
-
-/* Auth gate button improvements */
-#auth-gate button {
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-#auth-gate button:active {
-    transform: scale(0.98);
-}
